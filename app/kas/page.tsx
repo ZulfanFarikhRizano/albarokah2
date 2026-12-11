@@ -9,6 +9,9 @@ import { formatTanggal, getKas, ringkasKas } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Transparansi Kas — DKM Masjid Jami' Al Barokah" };
 
+// Kategori bisa bervariasi ("Pemasukan", "Pemasukan QRIS", dst.), jadi cek awalan, bukan kesamaan persis.
+const isPemasukan = (kategori: string) => kategori.trim().toLowerCase().startsWith("pemasukan");
+
 export default async function KasPage() {
   const { data: kas, error } = await getKas();
   const { masuk, keluar, saldo } = ringkasKas(kas);
@@ -53,21 +56,24 @@ export default async function KasPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {kas.map((k) => (
-                    <tr key={k.id} className="border-b border-border last:border-0">
-                      <td className="tabular whitespace-nowrap px-4 py-3">{formatTanggal(k.tanggal)}</td>
-                      <td className="px-4 py-3">{k.keterangan}</td>
-                      <td className="px-4 py-3">{k.kategori}</td>
-                      <td
-                        className={`tabular whitespace-nowrap px-4 py-3 text-right font-semibold ${
-                          k.kategori === "Pemasukan" ? "text-primary-700" : "text-red-600 dark:text-red-400"
-                        }`}
-                      >
-                        {k.kategori === "Pemasukan" ? "+" : "-"}
-                        {formatRupiah(k.nominal)}
-                      </td>
-                    </tr>
-                  ))}
+                  {kas.map((k) => {
+                    const masukRow = isPemasukan(k.kategori);
+                    return (
+                      <tr key={k.id} className="border-b border-border last:border-0">
+                        <td className="tabular whitespace-nowrap px-4 py-3">{formatTanggal(k.tanggal)}</td>
+                        <td className="px-4 py-3">{k.keterangan}</td>
+                        <td className="px-4 py-3">{k.kategori}</td>
+                        <td
+                          className={`tabular whitespace-nowrap px-4 py-3 text-right font-semibold ${
+                            masukRow ? "text-primary-700" : "text-red-600 dark:text-red-400"
+                          }`}
+                        >
+                          {masukRow ? "+" : "-"}
+                          {formatRupiah(k.nominal)}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

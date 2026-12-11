@@ -68,7 +68,7 @@ export default async function AdminInfaqPage() {
                   <AlertTriangle size={16} /> Mode Pemeliharaan (Maintenance)
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-amber-700">
-                  Centang ini untuk menonaktifkan seluruh layanan transaksi digital (QRIS & Transfer Bank) di halaman jamaah secara bersamaan saat terjadi gangguan sistem.
+                  Centang ini untuk menonaktifkan seluruh layanan transaksi digital (QRIS) di halaman jamaah secara bersamaan saat terjadi gangguan sistem.
                 </p>
               </div>
             </label>
